@@ -15,7 +15,8 @@ Built with [Next.js](https://nextjs.org) (App Router), TypeScript, Tailwind CSS,
 5. [Your WhatsApp contact link](#5-your-whatsapp-contact-link)
 6. [Push to GitHub and deploy on Vercel](#6-push-to-github-and-deploy-on-vercel)
 7. [Connect a custom domain](#7-connect-a-custom-domain-later)
-8. [Useful commands](#8-useful-commands)
+8. [Run it on WAMP (or any Apache/PHP host)](#8-run-it-on-wamp-or-any-apachephp-host)
+9. [Useful commands](#9-useful-commands)
 
 ---
 
@@ -52,13 +53,15 @@ app/                    Pages and site-wide settings
   layout.tsx            Wraps every page: fonts, navbar, footer, SEO, analytics
   page.tsx              The home page (puts the sections in order)
   projects/[slug]/      The project detail pages (one per project, built automatically)
-  whatsapp/route.ts     The short yoursite.com/whatsapp link
+  whatsapp/, cv/        The short yoursite.com/whatsapp and yoursite.com/cv links
   sitemap.ts, robots.ts For search engines
   icon.svg              The browser-tab icon ("NM" in gold on navy)
   globals.css           Brand colours and animations
 components/             The building blocks (Hero, Navbar, ProjectCard, Timeline…)
 data/                   ★ ALL YOUR CONTENT — this is where you'll edit most
 lib/whatsapp.ts         Builds your WhatsApp chat links
+lib/asset.ts            Adds the WAMP sub-folder to image/file paths (see section 8)
+scripts/build-static.mjs  Builds the plain-HTML version for WAMP
 public/                 Images, your CV and other files served as-is
   images/profile.jpg
   images/projects/
@@ -206,14 +209,45 @@ After deploying, paste your URL into the [LinkedIn Post Inspector](https://www.l
 
 ---
 
-## 8. Useful commands
+## 8. Run it on WAMP (or any Apache/PHP host)
 
-| Command         | What it does                                                    |
-| --------------- | --------------------------------------------------------------- |
-| `npm run dev`   | Start the site locally with live reloading                       |
-| `npm run build` | Build the production version (catches errors before deploying)   |
-| `npm start`     | Run the production build locally (after `npm run build`)         |
-| `npm run lint`  | Check the code for common mistakes                               |
+WAMP runs Apache and PHP. It can't run Next.js itself, but it can serve a **static** copy of the site: plain HTML, CSS, JavaScript and images, built in advance.
+
+**Build the static copy:**
+
+```bash
+npm install            # first time only
+npm run build:static   # builds for http://localhost/portfolio/
+```
+
+The result appears in the `out` folder.
+
+**Put it in WAMP:**
+
+1. Start WAMP and wait for its tray icon to turn **green**.
+2. Create the folder `C:\wamp64\www\portfolio` (on older installs, `C:\wamp\www\portfolio`).
+3. Copy **everything inside** `out` into that folder, including the hidden `.htaccess` file.
+4. Open **http://localhost/portfolio/** in your browser.
+
+**Good to know:**
+
+- **Don't double-click `index.html`.** Opening the file directly (`file://…`) breaks the links and images, so always go through `http://localhost/…`.
+- **Different folder name?** Build for it: `npm run build:static -- /my-site` for `http://localhost/my-site/`, or `npm run build:static -- /` if the site sits at the root of the server.
+- **After changing content,** run `npm run build:static` again and copy the new `out` contents over the old ones.
+- **Differences from the Vercel version:** visitor stats (Vercel Analytics) are left out, `robots.txt` and `sitemap.xml` aren't included (they only matter for search engines on the live site), and images are served at their original size instead of being resized automatically.
+- **Viewing from your phone:** WAMP only allows the computer itself by default. To let your phone (on the same Wi-Fi) open `http://<your-PC's-IP>/portfolio/`, left-click the WAMP tray icon and choose **Put Online** (on newer versions, allow access in Apache's `httpd-vhosts.conf`), and allow Apache through Windows Firewall if asked.
+
+---
+
+## 9. Useful commands
+
+| Command                | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm run dev`          | Start the site locally with live reloading                       |
+| `npm run build`        | Build the production version (catches errors before deploying)   |
+| `npm start`            | Run the production build locally (after `npm run build`)         |
+| `npm run lint`         | Check the code for common mistakes                               |
+| `npm run build:static` | Build a plain-HTML copy for WAMP/Apache into `out` (section 8)   |
 
 ---
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 import RotatingTitle from "./RotatingTitle";
 import SocialLinks from "./SocialLinks";
 
@@ -20,7 +21,7 @@ export default function Hero() {
             <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold/40 to-sky/30 blur-2xl" />
             <div className="relative overflow-hidden rounded-[1.75rem] border-2 border-gold/80 shadow-2xl shadow-black/50">
               <Image
-                src={profile.photo}
+                src={asset(profile.photo)}
                 alt={`Portrait of ${profile.displayName} in a blue outfit and graduation cap, working on a laptop`}
                 width={250}
                 height={424}
@@ -69,7 +70,7 @@ export default function Hero() {
                 View Projects <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <a
-                href={profile.cv}
+                href={asset(profile.cv)}
                 download
                 className="inline-flex items-center gap-2 rounded-full border border-sky/60 px-6 py-3 font-semibold text-sky transition hover:-translate-y-0.5 hover:bg-sky/10"
               >

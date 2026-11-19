@@ -73,7 +73,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <WhatsAppButton />
         </MotionProvider>
-        <Analytics />
+        {/* Visitor stats only work on Vercel, so the static WAMP build leaves them out */}
+        {!process.env.NEXT_PUBLIC_STATIC_EXPORT && <Analytics />}
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Lightbulb, Target, UserRound } from "lucide-react";
 import { getProject, projects } from "@/data/projects";
 import { whatsappLink } from "@/lib/whatsapp";
+import { asset } from "@/lib/asset";
 import StatusBadge from "@/components/StatusBadge";
 import TechTags from "@/components/TechTags";
 import ProjectLinks from "@/components/ProjectLinks";
@@ -72,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <Reveal delay={0.1}>
         <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border border-line border-t-2 border-t-gold shadow-2xl shadow-black/40">
-          <Image src={project.image} alt={`${project.title} preview`} fill priority sizes="(min-width: 896px) 848px, 100vw" className="object-cover" />
+          <Image src={asset(project.image)} alt={`${project.title} preview`} fill priority sizes="(min-width: 896px) 848px, 100vw" className="object-cover" />
         </div>
       </Reveal>
 
@@ -129,7 +130,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   <Reveal delay={i * 0.06}>
                     <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line">
                       <Image
-                        src={src}
+                        src={asset(src)}
                         alt={`${project.title} screenshot ${i + 1}`}
                         fill
                         sizes="(min-width: 896px) 424px, 100vw"

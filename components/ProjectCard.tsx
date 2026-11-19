@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { asset } from "@/lib/asset";
 import StatusBadge from "./StatusBadge";
 import TechTags from "./TechTags";
 import ProjectLinks from "./ProjectLinks";
@@ -11,7 +12,7 @@ export default function ProjectCard({ project }: { project: Project }) {
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line border-t-2 border-t-gold/80 bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-sky/50 hover:shadow-[0_16px_40px_-18px] hover:shadow-sky/60">
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
-          src={project.image}
+          src={asset(project.image)}
           alt=""
           fill
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
