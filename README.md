@@ -187,10 +187,12 @@ git push
 
 ### How auto-deploys work
 
-After that first setup you never need to touch Vercel again:
+The live site is **https://my-portfolio-site-eta-gules.vercel.app**. It updates automatically:
 
-- Every `git push` to the **main** branch → Vercel rebuilds and updates the live site in about a minute.
-- If the build fails, the old version stays online, and Vercel emails you. Open the deployment in Vercel to read the error.
+- Every `git push` to the **main** branch starts the **Deploy to Vercel** workflow (`.github/workflows/deploy-vercel.yml`), which publishes the new version in a couple of minutes. Follow it in the **Actions** tab of the GitHub repository.
+- The workflow needs a `VERCEL_TOKEN` repository secret (GitHub → Settings → Secrets and variables → Actions). If the token expires or is deleted, create a new one at vercel.com/account/tokens and replace the secret.
+- To redeploy without pushing: GitHub → **Actions** → **Deploy to Vercel** → **Run workflow**.
+- If the build fails, the old version stays online and GitHub emails you. Open the failed run in the Actions tab to read the error.
 - Before pushing, you can check for errors yourself with `npm run build` and `npm run lint`.
 
 ### Check your link preview

@@ -1,0 +1,45 @@
+# Deploys the site to Vercel every time code is pushed to `main`.
+# Vercel builds it the same way as a normal Vercel deploy.
+#
+# Needs one repository secret: VERCEL_TOKEN
+# (GitHub → Settings → Secrets and variables → Actions → New repository secret).
+# You can also run it by hand: GitHub → Actions → "Deploy to Vercel" → Run workflow.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# If you push twice quickly, only the newest push is deployed.
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Which Vercel workspace and project to deploy to (these IDs are not secret).
+      VERCEL_ORG_ID: team_Zvvwzu1qNPSetjCT48WS6NIP
+      VERCEL_PROJECT_ID: prj_qv90Wai4s2eLYlcW6y3wvv8ulTv8
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Check the Vercel token is set
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::The VERCEL_TOKEN secret is missing. Add it in Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy to production
+        run: npx --yes vercel@68.0.0 deploy --prod --yes --token="$VERCEL_TOKEN"
