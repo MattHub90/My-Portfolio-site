@@ -83,7 +83,7 @@ export const profile = {
 
   // Your live website address. Change this after you connect a custom domain
   // (used for SEO, the sitemap and link previews).
-  siteUrl: "https://my-portfolio-site.vercel.app",
+  siteUrl: "https://my-portfolio-site-eta-gules.vercel.app",
 };
 
 export type Profile = typeof profile;
